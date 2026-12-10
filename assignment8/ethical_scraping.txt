@@ -1,0 +1,26 @@
+####    Which sections of the website are restricted for crawling?
+    All user-agents shouldn't visit the following (and more others):
+    Disallow: /w/
+    Disallow: /api/
+    Disallow: /trap/
+    Disallow: /wiki/Special:
+    Disallow: /wiki/Spezial:
+    Disallow: /wiki/Spesial:
+    Disallow: /wiki/Special%3A
+    Disallow: /wiki/Spezial%3A
+    Disallow: /wiki/Spesial%3A
+
+
+
+
+
+####Are there specific rules for certain user agents?
+
+    Certain user agents are allowed access to certain parts of wiki, for example (this prohibts this bot to show this website in the searches of this bot)
+    User-agent: Mediapartners-Google*
+    Disallow: /
+
+
+####Reflect on why websites use robots.txt and write 2-3 sentences explaining its purpose and how it promotes ethical scraping. 
+
+Websites (and its owners) specify crawling rules through robots.txt. Crawling can overload a website and robot.txt can help navigate this issue (for ethical bots). Not all bots will follow the instructions and they can get banned.
