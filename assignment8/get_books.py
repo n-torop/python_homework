@@ -1,5 +1,8 @@
 
-##Task 1 - visited the robots.txt pages
+####Task 1 - visited the robots.txt pages
+##https://books.toscrape.com/robots.txt produces a 404 NotFound because it's a website specifically designed for scraping. However, other websites like Wikipedia or Cloudflare, or Durham library have robots.txt pages that allow or disallow crawlers to perform scraping in certain parts of the website. Checking robots.txt before scraping is an important part of ethical scraping.
+
+
 ##Task 2 - search for elements
 
 ##Task 3
