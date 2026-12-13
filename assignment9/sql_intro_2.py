@@ -21,10 +21,10 @@ result = df.groupby('product_id', as_index=False).agg(
     first_product=('product_name', 'first'),
 )
 print(result.head(5))
-df.sort_values("product_name")
+result.sort_values("product_name")
 
 
-df.to_csv("order_summary.csv", index=False)
+result.to_csv("order_summary.csv", index=False)
 
 
 
