@@ -83,7 +83,7 @@ conn.close()
 
 def add_publishers(cursor, publisher_id, name):
     try: 
-        cursor.execute("INSERT INTO publishers (publisher_id, name) VALUES (?, ?)", (publisher_id, name))
+        cursor.execute("SELECT INSERT INTO publishers (publisher_id, name) VALUES (?, ?)", (publisher_id, name))
     except sqlite3.IntegrityError:
         print(f"{publisher_id} is already in the database.")
 
@@ -97,9 +97,16 @@ def add_magazines(cursor, magazine_id, name, publisher_id):
 
 def add_subscribers(cursor, subscriber_id, name, address):
     try: 
-        cursor.execute("INSERT INTO subscribers (subscriber_id, name, address) VALUES (?, ?, ?)", (subscriber_id, name, address))
+        cursor.execute("""SELECT subscriber_id FROM subscribers WHERE name=? AND address=?""", (name, address)) 
+                       
+       
+        existing_subscriber=cursor.fetchone()
+        if existing_subscriber is not None:
+            print(f"Subscriber {name} already exists in the database.")
+            return
+            cursor.execute("INSERT INTO subscribers (subscriber_id, name, address) VALUES (?, ?, ?)", (subscriber_id, name, address))
     except sqlite3.IntegrityError:
-        print(f"{subscriber_id} is already in the database.")
+        print(f"Unable to add {subscriber_id}.")
 
 
 def add_subscriptions(cursor, subscriber_id, magazine_id, expiration_date):

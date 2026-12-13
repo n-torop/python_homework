@@ -18,11 +18,11 @@ print(df.head(5))
 result = df.groupby('product_id', as_index=False).agg(
     line_item_count=('line_item_id', "count"),
     total_sum=('total', 'sum'),
-    first_product=('product_name', 'first'),
+    product_name=('product_name', 'first'),
 )
 print(result.head(5))
-result.sort_values("product_name")
-
+result=result.sort_values("product_name")
+print (result.head(5))
 
 result.to_csv("order_summary.csv", index=False)
 
