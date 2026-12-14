@@ -142,14 +142,4 @@ with sqlite3.connect(db_path) as conn:
     for row in results:
            print (row)
 
-
-
-
-    # Find all employees associated with more than 5 orders.  You want the first_name, the last_name, employee_id, and the count of orders.  You need to do a JOIN on the employees and orders tables, and then use GROUP BY, COUNT, and HAVING.
-
-
-    cursor.execute("""
-        SELECT employee_id
-        FROM employees
-        WHERE first_name=? AND last_name=?""",( "Miranda", "Harris"))
-    employee_id = cursor.fetchone()[0]          
+    
